@@ -44,6 +44,8 @@ htmlcov/
 
 # Local stores and runtime artifacts
 data/crm_store.json
+runtime/
+*.sqlite
 
 # IDE and OS
 .vscode/

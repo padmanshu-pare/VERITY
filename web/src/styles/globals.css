@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+
+  :root {
+    --bg: #EAF4F4;
+    --surface: #FFFFFF;
+    --border: #D5E4E5;
+    --text: #172B36;
+    --muted: #617780;
+    --accent: #F4A261;
+    --verified: #2F7D68;
+    --warning: #B66A24;
+    --danger: #C0432F;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    line-height: 1.55;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button, a, input, select, textarea {
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: color-mix(in srgb, var(--muted) 72%, transparent);
+  }
+}
+
+/* Subtle hero glow */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #F4A26112, transparent 65%);
+}
+
+@keyframes hero-drift {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  100% {
+    transform: translate(18px, -10px) scale(1.04);
+  }
+}
+
+.animate-hero-drift {
+  animation: hero-drift 36s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-drift {
+    animation: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared visual polish — applied without changing page structure */
+.brand-wordmark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: #183B4E;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.brand-wordmark::first-letter {
+  color: #F4A261;
+}
+
+.premium-surface {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.premium-surface::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, #183B4E, #F4A261 72%, transparent);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.premium-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.72), transparent 35%);
+  opacity: 0.8;
+}
+
+@keyframes soft-float {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -4px, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .premium-surface:hover {
+    animation: soft-float 320ms ease-out forwards;
+  }
+}
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+}
